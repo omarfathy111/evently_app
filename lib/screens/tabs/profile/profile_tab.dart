@@ -1,9 +1,11 @@
 import 'package:evently_app/core/utils/app_assets.dart';
 import 'package:evently_app/core/utils/app_colors.dart';
+import 'package:evently_app/core/utils/app_routes.dart';
 import 'package:evently_app/core/utils/app_size_utils.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/providers/app_language_provider.dart';
 import 'package:evently_app/providers/app_theme_provider.dart';
+import 'package:evently_app/providers/user_provider.dart';
 import 'package:evently_app/screens/tabs/profile/widgets/language_bottom_sheet.dart';
 import 'package:evently_app/screens/tabs/profile/widgets/profile_item_widget.dart';
 import 'package:evently_app/screens/tabs/profile/widgets/theme_bottom_sheet.dart';
@@ -23,6 +25,8 @@ class _ProfileTabState extends State<ProfileTab> {
   Widget build(BuildContext context) {
     var languageProvider = Provider.of<AppLanguageProvider>(context);
     var themeProvider = Provider.of<AppThemeProvider>(context);
+        var userProvider = Provider.of<UserProvider>(context);
+
 
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -36,11 +40,11 @@ class _ProfileTabState extends State<ProfileTab> {
             backgroundImage: AssetImage(AppAssets.profilePic),
           ),
           TextWidget(
-            textName: 'John Safwat',
+            textName: userProvider.currentUser!.name,
             style: Theme.of(context).textTheme.headlineLarge,
           ),
           TextWidget(
-            textName: 'johnsafwat.route@gmail.com',
+            textName:  userProvider.currentUser!.email,
             style: Theme.of(context).textTheme.bodyLarge,
           ),
           ProfileItemWidget(
@@ -70,6 +74,7 @@ class _ProfileTabState extends State<ProfileTab> {
             title: AppLocalizations.of(context)!.logout,
               icon: IconButton(
               onPressed: () {
+                Navigator.pushNamedAndRemoveUntil(context, AppRoutes.loginRouteName, ((route) => false));
               },
               icon: Icon(
                 Icons.logout,

@@ -170,6 +170,18 @@ abstract class AppLocalizations {
   /// **'Title'**
   String get title;
 
+  /// No description provided for @personalize_your_experience.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalize Your Experience'**
+  String get personalize_your_experience;
+
+  /// No description provided for @choose_theme_language_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your preferred theme and \n language to get started with a \n comfortable, tailored experience that suits\n your style translate'**
+  String get choose_theme_language_desc;
+
   /// No description provided for @description.
   ///
   /// In en, this message translates to:

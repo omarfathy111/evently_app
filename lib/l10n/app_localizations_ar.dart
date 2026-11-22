@@ -46,6 +46,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get title => 'العنوان';
 
   @override
+  String get personalize_your_experience => 'خصّص تجربتك';
+
+  @override
+  String get choose_theme_language_desc =>
+      'اختر الثيم واللغة المفضلين لديك للبدء بتجربة مريحة ومخصصة تناسب أسلوبك';
+
+  @override
   String get description => 'الوصف';
 
   @override

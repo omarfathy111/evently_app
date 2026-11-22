@@ -3,26 +3,30 @@ import 'package:evently_app/core/utils/app_colors.dart';
 import 'package:evently_app/core/utils/app_routes.dart';
 import 'package:evently_app/core/utils/app_size_utils.dart';
 import 'package:evently_app/core/utils/app_styles.dart';
+import 'package:evently_app/firebase_utils.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/providers/app_theme_provider.dart';
+import 'package:evently_app/providers/user_provider.dart';
 import 'package:evently_app/screens/widgets/custom_elvated_buttom.dart';
 import 'package:evently_app/screens/widgets/custom_text_field.dart';
+import 'package:evently_app/screens/widgets/dialog_utils.dart';
 import 'package:evently_app/screens/widgets/image_widget.dart';
 import 'package:evently_app/screens/widgets/text_widget.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
-  LoginScreen({super.key});
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  var emailTextContatroller = TextEditingController();
+  var emailTextContatroller = TextEditingController(text:'fmr81724@gmail.com');
 
-  var passwordTextContatroller = TextEditingController();
+  var passwordTextContatroller = TextEditingController(text: '123omar');
 
   var formKey = GlobalKey<FormState>();
 
@@ -215,9 +219,46 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void login() {
+  void login() async {
     if (formKey.currentState!.validate() == true) {
-      Navigator.of(context).pushReplacementNamed(AppRoutes.homeRouteName);
+      try {
+        DialogUtils.showLoading(context: context, loadingMessage: 'loading ...');
+        final credential = await FirebaseAuth.instance
+            .signInWithEmailAndPassword(
+              email: emailTextContatroller.text,
+              password: passwordTextContatroller.text,
+            );
+
+
+
+            var user = await FirebaseUtils.getUserFromFireStore(credential.user?.uid??'');
+            if(user == null){
+              return;
+            }
+              var userProvider = Provider.of<UserProvider>(context,listen: false);
+              userProvider.upDateUser(user);
+            DialogUtils.hideLoading(context: context);
+
+            DialogUtils.showMessage(context: context,message: 'login succsfully',title: 'Succsess',posActionName: 'ok',
+onPosAction: (){
+         Navigator.of(context).pushReplacementNamed(AppRoutes.homeRouteName);
+
+});
+      } on FirebaseAuthException catch (e) {
+        if (e.code == 'invalid-credential') {
+            DialogUtils.hideLoading(context: context);
+
+            DialogUtils.showMessage(context: context,message: 'the email or password is invalid',title: 'Error',posActionName: 'ok');
+        } else if (e.code == 'network-request-failed') {
+             DialogUtils.hideLoading(context: context);
+
+            DialogUtils.showMessage(context: context,message: 'no Network connection',title: 'Error',posActionName: 'ok');
+        }
+      }catch(e){
+           DialogUtils.hideLoading(context: context);
+
+            DialogUtils.showMessage(context: context,message:e.toString(),title: 'Error',posActionName: 'ok');
+      }
     }
   }
 }

@@ -11,6 +11,8 @@
    "favorite": "المفضلة",
    "profile": "الملف الشخصي",
    "title": "العنوان",
+   "personalize_your_experience": "خصّص تجربتك",
+   "choose_theme_language_desc": "اختر الثيم واللغة المفضلين لديك للبدء بتجربة مريحة ومخصصة تناسب أسلوبك",
    "description": "الوصف",
    "login_to_your_account" : "تسجيل الدخول الى حسابك ",
    "create_your_account" : "أنشئ حسابك",

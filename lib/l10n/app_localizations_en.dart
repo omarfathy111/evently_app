@@ -46,6 +46,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get title => 'Title';
 
   @override
+  String get personalize_your_experience => 'Personalize Your Experience';
+
+  @override
+  String get choose_theme_language_desc =>
+      'Choose your preferred theme and \n language to get started with a \n comfortable, tailored experience that suits\n your style translate';
+
+  @override
   String get description => 'Description';
 
   @override

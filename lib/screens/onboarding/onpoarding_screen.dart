@@ -1,6 +1,7 @@
 import 'package:evently_app/core/utils/app_assets.dart';
 import 'package:evently_app/core/utils/app_colors.dart';
 import 'package:evently_app/core/utils/app_routes.dart';
+import 'package:evently_app/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:introduction_screen/introduction_screen.dart';
 
@@ -29,17 +30,12 @@ class OnBoardingPageState extends State<OnBoardingPage> {
 
   @override
   Widget build(BuildContext context) {
-    const bodyStyle = TextStyle(fontSize: 16.0, color: AppColors.greyColor);
+    final bodyStyle = AppStyles.regular16GreyColor;
 
-    const pageDecoration = PageDecoration(
-      titleTextStyle: TextStyle(
-        fontSize: 20,
-        fontWeight: FontWeight.w600,
-        color: AppColors.blackColor,
-      ),
+    final pageDecoration = PageDecoration(
+      titleTextStyle: AppStyles.semi20Black,
       bodyTextStyle: bodyStyle,
 
-      // pageColor: AppColors.lightBgColor,
       imagePadding: EdgeInsets.all(10),
     );
 
@@ -63,7 +59,7 @@ class OnBoardingPageState extends State<OnBoardingPage> {
       pages: [
         PageViewModel(
           title: "Find Events That Inspire You",
-          body: "Dive into a world of events crafted to fit your unique interests. Whether you're into live music, art workshops, professional networking, or simply discovering new experiences, we have something for everyone. Our curated recommendations will help you explore, connect, and make the most of every opportunity around you.",
+          body: "Dive into a world of events crafted to fit\n your unique interests. Whether you're into \n live music, art workshops, professional networking, or simply discovering new experiences, we have something for everyone. Our curated recommendations will help you explore, connect, and make the most of every opportunity around you.",
           image: _buildImage(AppAssets.hotTrending),
           decoration: pageDecoration.copyWith(
             contentMargin: const EdgeInsets.symmetric(

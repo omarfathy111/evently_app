@@ -3,6 +3,7 @@ import 'package:evently_app/core/utils/app_styles.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/providers/app_language_provider.dart';
 import 'package:evently_app/providers/app_theme_provider.dart';
+import 'package:evently_app/providers/user_provider.dart';
 import 'package:evently_app/screens/widgets/event_item.dart';
 import 'package:evently_app/screens/widgets/events_section.dart';
 import 'package:evently_app/screens/widgets/text_widget.dart';
@@ -16,6 +17,7 @@ class HomeTab extends StatelessWidget {
   Widget build(BuildContext context) {
     var themeProvider = Provider.of<AppThemeProvider>(context);
     var languageProvider = Provider.of<AppLanguageProvider>(context);
+    var userProvider = Provider.of<UserProvider>(context);
 
     return Column(
       spacing: AppSizeUtils.getheight(context) * 0.02,
@@ -30,7 +32,7 @@ class HomeTab extends StatelessWidget {
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
                 TextWidget(
-                  textName: 'Route Academy',
+                  textName: userProvider.currentUser!.name,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ],

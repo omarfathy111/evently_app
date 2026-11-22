@@ -3,30 +3,36 @@ import 'package:evently_app/core/utils/app_colors.dart';
 import 'package:evently_app/core/utils/app_routes.dart';
 import 'package:evently_app/core/utils/app_size_utils.dart';
 import 'package:evently_app/core/utils/app_styles.dart';
+import 'package:evently_app/firebase_utils.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
+import 'package:evently_app/model/my_user.dart';
 import 'package:evently_app/providers/app_theme_provider.dart';
+import 'package:evently_app/providers/user_provider.dart';
 import 'package:evently_app/screens/widgets/custom_elvated_buttom.dart';
 import 'package:evently_app/screens/widgets/custom_text_field.dart';
+import 'package:evently_app/screens/widgets/dialog_utils.dart';
 import 'package:evently_app/screens/widgets/image_widget.dart';
 import 'package:evently_app/screens/widgets/text_widget.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class RegisterScreen extends StatefulWidget {
- const RegisterScreen({super.key});
+  const RegisterScreen({super.key});
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
-  var emailTextContatroller = TextEditingController();
+  var emailTextContatroller = TextEditingController(text: 'fmr81724@gmail.com');
 
-  var nameTextContatroller = TextEditingController();
+  var nameTextContatroller = TextEditingController(text: 'omar');
 
-  var repasswordTextContatroller = TextEditingController();
+  var repasswordTextContatroller = TextEditingController(text:'123omar');
 
-  var passwordTextContatroller = TextEditingController();
+  var passwordTextContatroller = TextEditingController(text: '123omar');
 
   var formKey = GlobalKey<FormState>();
 
@@ -127,10 +133,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     obscureText: true,
                     controller: passwordTextContatroller,
                     validator: (text) {
-                       if(text!.trim().isEmpty || text == null){
-                          return 'please enter your password';
+                      if (text!.trim().isEmpty || text == null) {
+                        return 'please enter your password';
                       }
-                      if(text.length <6){
+                      if (text.length < 6) {
                         return 'Password should be at least 6 chars';
                       }
                       return null;
@@ -157,10 +163,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     obscureText: true,
                     controller: repasswordTextContatroller,
                     validator: (text) {
-                      if(text == null || text.trim().isEmpty){
+                      if (text == null || text.trim().isEmpty) {
                         return 'please enter your repassword';
                       }
-                      if(text != passwordTextContatroller.text){
+                      if (text != passwordTextContatroller.text) {
                         return 'Re-Password doesnt match Password';
                       }
                       return null;
@@ -259,9 +265,52 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-  void register(){
-    if(formKey.currentState!.validate()){
+  void register() async {
+    if (formKey.currentState!.validate()) {
+      try {
+                DialogUtils.showLoading(context: context, loadingMessage: 'loading ...');
 
+        final credential = await FirebaseAuth.instance
+            .createUserWithEmailAndPassword(
+              email: emailTextContatroller.text,
+              password: passwordTextContatroller.text,
+            );
+
+            MyUser myUser = MyUser(id: credential.user!.uid, name: nameTextContatroller.text,email: emailTextContatroller.text);
+
+              var userProvider = Provider.of<UserProvider>(context,listen: false);
+              userProvider.upDateUser(myUser);
+
+            await FirebaseUtils.addUserInFireStore(myUser);
+                         DialogUtils.hideLoading(context: context);
+
+            DialogUtils.showMessage(context: context,message: 'Register succsfully',title: 'Succsess',posActionName: 'ok',onPosAction: (){
+              Navigator.pushNamed(context, AppRoutes.homeRouteName);
+            });
+
+      } on FirebaseAuthException catch (e) {
+        if (e.code == 'weak-password') {
+                DialogUtils.hideLoading(context: context);
+
+            DialogUtils.showMessage(context: context,message: 'The password provided is too weak',title: 'Error',posActionName: 'ok');
+
+        } else if (e.code == 'email-already-in-use') {
+                DialogUtils.hideLoading(context: context);
+
+            DialogUtils.showMessage(context: context,message: 'The account already exists for that email',title: 'Error',posActionName: 'ok');
+
+        }else if (e.code == 'network-request-failed') {
+                DialogUtils.hideLoading(context: context);
+
+            DialogUtils.showMessage(context: context,message: 'No Network connection.',title: 'Error',posActionName: 'ok',);
+
+        }
+      } catch (e) {
+              DialogUtils.hideLoading(context: context);
+
+            DialogUtils.showMessage(context: context,message: e.toString(),title: 'Error',posActionName: 'ok');
+
+      }
     }
   }
 }

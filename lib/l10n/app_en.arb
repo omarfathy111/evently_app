@@ -11,6 +11,8 @@
  "favorite" : "Favorite",
  "profile" : "Profile",
  "title" : "Title",
+ "personalize_your_experience": "Personalize Your Experience",
+ "choose_theme_language_desc": "Choose your preferred theme and \n language to get started with a \n comfortable, tailored experience that suits\n your style translate",
  "description" : "Description",
  "login_to_your_account" : "Login to your account",
  "create_your_account" : "Create your account",
