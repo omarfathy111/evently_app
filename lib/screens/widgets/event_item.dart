@@ -1,12 +1,15 @@
 import 'package:evently_app/core/utils/app_assets.dart';
 import 'package:evently_app/core/utils/app_size_utils.dart';
+import 'package:evently_app/model/events.dart';
 import 'package:evently_app/providers/app_theme_provider.dart';
 import 'package:evently_app/screens/widgets/text_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 class EventItem extends StatelessWidget {
-  const EventItem({super.key});
+  Event event;
+   EventItem({super.key, required this.event});
 
   @override
   Widget build(BuildContext context) {
@@ -19,9 +22,10 @@ class EventItem extends StatelessWidget {
         border: Border.all(color: Theme.of(context).dividerColor, width: 2),
         image: DecorationImage(
           image: AssetImage(
-            themeProvider.isDark
-                ? AppAssets.birthdayDarkColor
-                : AppAssets.birthdayLightColor,
+            event.image,
+            // themeProvider.isDark
+            //     ? AppAssets.birthdayDarkColor
+            //     : AppAssets.birthdayLightColor,
           ),
         ),
       ),
@@ -48,7 +52,7 @@ class EventItem extends StatelessWidget {
               ),
             ),
             child: TextWidget(
-              textName: 'Jan 21',
+              textName: DateFormat('dd MMM').format(event.eventDate),
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ),
@@ -73,7 +77,7 @@ class EventItem extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 TextWidget(
-                  textName: 'This is a Birthday Party ',
+                  textName: event.descripton,
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 IconButton(onPressed: (){

@@ -26,7 +26,7 @@ class FavoriteTab extends StatelessWidget {
         Expanded(
           child: ListView.separated(
             itemBuilder: (context, index) {
-              return EventItem();
+           //   return EventItem();
             },
             separatorBuilder: (context, index) {
               return SizedBox(

@@ -36,6 +36,7 @@ class _EventsSectionState extends State<EventsSection> {
         tabAlignment: TabAlignment.start,
         tabs: getListGetegories.map((category) {
           return CategoryItem(
+
             isSelected:
                 selectedIndex == getListGetegories.indexOf(category),
             category: category,
@@ -44,4 +45,6 @@ class _EventsSectionState extends State<EventsSection> {
       ),
     );
   }
+
+  
 }
