@@ -39,7 +39,7 @@ class _AddEventState extends State<AddEvent> {
   @override
   Widget build(BuildContext context) {
     var themeProvider = Provider.of<AppThemeProvider>(context);
-     languageProvider = Provider.of<AppLanguageProvider>(context);
+    languageProvider = Provider.of<AppLanguageProvider>(context);
 
     return Scaffold(
       appBar: AppBar(
@@ -126,39 +126,43 @@ class _AddEventState extends State<AddEvent> {
                     itemCount: cayrgotiesList.length,
                   ),
                 ),
-               
+
                 CustomTextField(
                   borderColor: Theme.of(context).cardColor,
                   hintText: AppLocalizations.of(context)!.event_title,
                   hintStyle: Theme.of(context).textTheme.bodyLarge,
-                    onChanged: (value) {
-    title = value;
-  },
+                  onChanged: (value) {
+                    title = value;
+                  },
                 ),
-           
-              
+
                 CustomTextField(
                   borderColor: Theme.of(context).cardColor,
                   hintText: AppLocalizations.of(context)!.event_description,
                   hintStyle: Theme.of(context).textTheme.bodyLarge,
                   maxLines: 3,
-                    onChanged: (value) {
-    description = value;}
+                  onChanged: (value) {
+                    description = value;
+                  },
                 ),
                 CustomDateTimeWidget(
                   icon: Icons.date_range_outlined,
                   eventDateOrTime: AppLocalizations.of(context)!.event_date,
-            
-                  chooseDateOrTime: selectedDate == null ? AppLocalizations.of(context)!.choose_date : '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}',
-            
+
+                  chooseDateOrTime: selectedDate == null
+                      ? AppLocalizations.of(context)!.choose_date
+                      : '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}',
+
                   onPressed: chooseDate,
                 ),
                 CustomDateTimeWidget(
                   icon: Icons.date_range_outlined,
                   eventDateOrTime: AppLocalizations.of(context)!.event_time,
-            
-                  chooseDateOrTime: selectedTime == null ? AppLocalizations.of(context)!.choose_time : selectedTime!.format(context),
-            
+
+                  chooseDateOrTime: selectedTime == null
+                      ? AppLocalizations.of(context)!.choose_time
+                      : selectedTime!.format(context),
+
                   onPressed: chooseTime,
                 ),
                 SizedBox(
@@ -182,58 +186,59 @@ class _AddEventState extends State<AddEvent> {
     );
   }
 
-   void addEvent()async {
-      if(formkey.currentState?.validate()== true){
-        Event event = Event(
-          title: title!,
-          descripton: description!,
-          image: cayrgotiesList[selectedIndex].imageDark,
-          eventName: cayrgotiesList[selectedIndex].categoryName(
-            languageProvider.appLanguage,
-          ),
-          eventDate: selectedDate!,
-          eventTime: selectedTime!.format(context),
+  void addEvent() async {
+    if (formkey.currentState?.validate() == true) {
+      Event event = Event(
+        categoryId: cayrgotiesList[selectedIndex].id,
+        title: title!,
+        descripton: description!,
+        image: cayrgotiesList[selectedIndex].imageDark,
+        eventName: cayrgotiesList[selectedIndex].categoryName(
+          languageProvider.appLanguage,
+        ),
+        eventDate: selectedDate!,
+        eventTime: selectedTime!.format(context),
+      );
+      try {
+        DialogUtils.showLoading(
+          context: context,
+          loadingMessage: 'Adding Event...',
         );
-        try{
-          DialogUtils.showLoading(context: context,loadingMessage: 'Adding Event...');
         var collection = FirebaseUtils.getEventCollection();
-        await collection.doc().set(event);
-        }catch(e){
-          DialogUtils.showMessage(context:context, message: e.toString());
-        }
-        DialogUtils.hideLoading(context: context);
-        Navigator.pop(context);
-      
-      }}
+        var doc = collection.doc();
+        event.eventId = doc.id;
+        await doc.set(event);
+      } catch (e) {
+        DialogUtils.showMessage(context: context, message: e.toString());
+      }
+      DialogUtils.hideLoading(context: context);
+      Navigator.pop(context);
+    }
+  }
 
-  void chooseDate() async{
-    var chooseDate = await
-    showDatePicker(
+  void chooseDate() async {
+    var chooseDate = await showDatePicker(
       context: context,
       locale: Locale(languageProvider.appLanguage),
       firstDate: DateTime.now(),
       lastDate: DateTime.now().add(Duration(days: 365)),
     );
 
-    if(chooseDate !=null){
+    if (chooseDate != null) {
       selectedDate = chooseDate;
-       
     }
-     setState(() {
-      
-    });
-  
+    setState(() {});
   }
 
-  void chooseTime() async{
-    var chooseTime = await showTimePicker(context: context, initialTime: TimeOfDay.now());
+  void chooseTime() async {
+    var chooseTime = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+    );
 
-    if(chooseTime !=null){
-selectedTime = chooseTime;
+    if (chooseTime != null) {
+      selectedTime = chooseTime;
     }
-    setState(() {
-      
-    });
+    setState(() {});
   }
-
 }
